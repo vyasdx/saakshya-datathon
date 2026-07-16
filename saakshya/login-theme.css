@@ -1,0 +1,60 @@
+/* Saakshya dark theme injected into the Catalyst embedded-login iframe (css_url). */
+/* Zoho's internal class names vary by version, so style broadly by element. */
+
+html, body {
+	background: transparent !important;
+	color: #E9EDF4 !important;
+	font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+}
+
+div, section, form, table, td {
+	background-color: transparent !important;
+	color: #E9EDF4 !important;
+	border-color: rgba(150, 170, 210, 0.18) !important;
+}
+
+label, span, p {
+	color: #9FB0C8 !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+	background: rgba(5, 8, 14, 0.6) !important;
+	color: #E9EDF4 !important;
+	border: 1px solid rgba(190, 205, 235, 0.22) !important;
+	border-radius: 10px !important;
+	padding: 10px 12px !important;
+	box-shadow: none !important;
+}
+
+input:focus {
+	border-color: #F0C542 !important;
+	outline: none !important;
+}
+
+/* error text stays readable on dark */
+[class*="error"], [id*="error"], .err, font[color="red"] {
+	color: #F85149 !important;
+	background: transparent !important;
+}
+
+/* primary buttons -> evidence gold */
+button,
+input[type="submit"],
+[type="button"],
+a[class*="btn"], [class*="button"] {
+	background: linear-gradient(135deg, #F0C542, #A8770E) !important;
+	color: #181205 !important;
+	border: none !important;
+	border-radius: 10px !important;
+	font-weight: 700 !important;
+	box-shadow: none !important;
+}
+
+a { color: #F0C542 !important; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(150, 170, 210, 0.25); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }

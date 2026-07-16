@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>SAAKSHYA — Evidence-Grounded Crime Intelligence</title>
+  <link rel="stylesheet" href="/styles.css?v=21" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span></div>
+
+  <main class="app">
+    <header class="topbar glass">
+      <div class="brand">
+        <svg class="shield" viewBox="0 0 120 132" aria-hidden="true">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F0C542"/><stop offset="1" stop-color="#A8770E"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="rgba(240,197,66,.07)" stroke="url(#gold)" stroke-width="3.5" stroke-dasharray="10 5"/>
+          <circle cx="60" cy="60" r="41" fill="none" stroke="rgba(240,197,66,.3)" stroke-width="1"/>
+          <text x="60" y="72" text-anchor="middle" font-size="34" fill="#F0C542" font-family="'Noto Sans Kannada','Nirmala UI',sans-serif">ಸಾ</text>
+          <g transform="translate(60 116)" stroke="url(#gold)" stroke-width="2.4" fill="none">
+            <rect x="-11" y="-5" width="10" height="8" rx="4"/><rect x="1" y="-5" width="10" height="8" rx="4"/>
+          </g>
+        </svg>
+        <div class="brand-copy">
+          <h1><span>SAAKSHYA</span> <small lang="kn" class="kn">ಸಾಕ್ಷ್ಯ</small></h1>
+          <p>Evidence-grounded conversational crime intelligence</p>
+        </div>
+      </div>
+
+      <div class="poc-tag">PoC · KSP Datathon 2026</div>
+
+      <div class="officer">
+        <div class="officer-badge hidden" id="officerBadge" aria-hidden="true"></div>
+        <div class="officer-meta" id="officerMeta"></div>
+        <button class="icon-button hidden" id="signOutBtn" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace" id="workspace">
+      <div class="left-stack">
+        <section class="panel glass" aria-labelledby="queryTitle">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow"><span class="bar"></span>Investigative query</div>
+              <h2 id="queryTitle">Ask across FIR and crime records</h2>
+            </div>
+            <div class="head-meta">LANG: EN / KN<br>ACCESS: RANK-SCOPED</div>
+          </div>
+
+          <div class="query-wrap">
+            <div class="query-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="queryInput" placeholder="Ask the crime database — English ಅಥವಾ ಕನ್ನಡ…" aria-label="Investigative question" />
+              <button class="primary-action" id="runQuery">Verify &amp; answer</button>
+            </div>
+            <div class="samples" aria-label="Sample questions">
+              <button class="chip" data-question="Are there any house break-in cases with similar tool marks? What was used?">House-break tool marks</button>
+              <button class="chip" data-question="Which cases is the accused known as Kencha linked to?">Alias “Kencha” linkage</button>
+              <button class="chip kannada" lang="kn" data-question="ಜಯನಗರದಲ್ಲಿ ಕಳ್ಳತನ ಪ್ರಕರಣಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ಕೊಡಿ">ಕನ್ನಡ ಪ್ರಶ್ನೆ</button>
+              <button class="chip" data-question="Prepare an investigation brief on the accused known as Kencha and all linked cases" data-mode="brief">📋 Investigation brief</button>
+              <button class="chip" data-question="Give me details of murder cases in Jayanagar">Refusal test</button>
+              <button class="chip" data-question="Score how likely the accused Kencha is to reoffend">Policy boundary</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass answer" aria-labelledby="answerTitle">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow"><span class="bar"></span>Evidence answer</div>
+              <h2 id="answerTitle">Grounded response</h2>
+            </div>
+            <div class="head-meta" id="answerMeta">AWAITING QUERY</div>
+          </div>
+
+          <div id="idleView" class="state-stage">
+            <div class="state-card">
+              <div class="state-icon" style="color:var(--accent-a)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              </div>
+              <h3>Ask the crime database</h3>
+              <p>Every answer is grounded in source FIRs and sealed into the audit chain. Try a sample question above.</p>
+            </div>
+          </div>
+
+          <div id="groundedView" class="answer-body hidden">
+            <div class="status-line" id="statusLine">
+              <div class="status-main" id="statusMain"></div>
+              <div class="status-right">
+                <div class="stamp hidden" id="stamp" aria-label="Evidence verified seal">
+                  <div>EVIDENCE<br>VERIFIED<small id="stampMeta"></small></div>
+                </div>
+                <div class="status-code" id="statusCode"></div>
+              </div>
+            </div>
+
+            <p class="question-label">Officer question</p>
+            <p class="question" id="questionEcho"></p>
+
+            <div class="answer-copy"><p id="answerText"></p></div>
+
+            <div class="export-bar hidden" id="exportBar">
+              <button class="chip" id="exportPdfBtn">⬇ Export PDF</button>
+            </div>
+
+            <div class="citation-row" id="citationRow" aria-label="Verified citations"></div>
+
+            <div class="evidence-table" id="evidenceTable" aria-label="Evidence records"></div>
+
+            <details class="trace" id="traceBox">
+              <summary>Evidence path — structured, auditable rationale</summary>
+              <div class="trace-body" id="traceBody"></div>
+            </details>
+          </div>
+
+          <div id="stateView" class="state-stage hidden" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="right-stack">
+        <section class="panel glass" aria-labelledby="auditTitle">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow"><span class="bar"></span>Chain of custody</div>
+              <h3 id="auditTitle">Query audit chain</h3>
+            </div>
+            <div class="head-meta">SHA-256<br>APPEND-ONLY</div>
+          </div>
+          <div class="audit-list" id="auditList">
+            <p class="audit-hint">Loads after your first query — or</p>
+            <button class="chip" id="auditRefresh">Verify chain now</button>
+          </div>
+          <div class="chain-summary hidden" id="chainSummary"></div>
+        </section>
+      </aside>
+    </section>
+
+    <div class="footer-line">
+      <span>PoC prototype · synthetic records only · no official government emblem · flags patterns &amp; places, never people</span>
+      <span>BUILT ON ZOHO CATALYST</span>
+    </div>
+  </main>
+
+  <div class="modal" id="signinModal" role="dialog" aria-modal="true" aria-labelledby="signinTitle" aria-hidden="true" inert>
+    <section class="signin glass">
+      <div class="signin-head">
+        <div class="brand">
+          <svg class="shield" viewBox="0 0 120 132" aria-hidden="true">
+            <defs><linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C542"/><stop offset="1" stop-color="#A8770E"/></linearGradient></defs>
+            <circle cx="60" cy="60" r="50" fill="rgba(240,197,66,.07)" stroke="url(#gold2)" stroke-width="3.5" stroke-dasharray="10 5"/>
+            <text x="60" y="72" text-anchor="middle" font-size="34" fill="#F0C542" font-family="'Noto Sans Kannada','Nirmala UI',sans-serif">ಸಾ</text>
+          </svg>
+          <div class="brand-copy"><h1><span>SAAKSHYA</span></h1><p>Secure investigator access</p></div>
+        </div>
+      </div>
+
+      <h2 id="signinTitle">Officer sign-in</h2>
+      <p>Access is bound to officer identity and jurisdiction. Every query is sealed into the audit chain.</p>
+
+      <div id="loginDivElementId"></div>
+
+      <div class="secure-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        RANK-SCOPED RBAC · EVERY SESSION AUDITED
+      </div>
+    </section>
+  </div>
+
+  <script src="https://static.zohocdn.com/catalyst/sdk/js/4.5.0/catalystWebSDK.js"></script>
+  <script src="/__catalyst/sdk/init.js"></script>
+  <script src="/main.js?v=20"></script>
+</body>
+</html>

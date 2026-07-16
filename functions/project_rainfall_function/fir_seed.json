@@ -1,0 +1,1221 @@
+{
+ "_meta": {
+  "purpose": "Synthetic FIR corpus for Saakshya PoC. Mirrors official KSP ER schema (CaseMaster + Accused/Victim/Complainant + lookups). Synthetic ONLY — no real data.",
+  "crimeNo_format": "1 CaseCategory + 4 District + 4 Station + 4 Year + 5 Serial (18 digits)",
+  "district": {
+   "id": "0029",
+   "name": "Bengaluru City"
+  },
+  "stations": {
+   "0006": "Jayanagar PS",
+   "0011": "Madiwala PS",
+   "0014": "Banashankari PS",
+   "0021": "Koramangala PS"
+  },
+  "demo_scenarios": {
+   "linkage_cluster": "C1,C2,C3,C4 — same MO (sliding-window entry, copper wiring, blue-handled crowbar tool-mark), accused alias 'Kencha' across adjacent stations -> Workflow 2",
+   "bengaluru_migrant": "C5 — Hindi-speaking migrant complainant, Hindi-origin accused name, quoted Hindi statement inside Kannada-English BriefFacts -> code-mixed wedge",
+   "refusal_test": "no Murder / Acid-attack / terrorism cases present -> querying them must return 'not found in database'",
+   "demographics": "CasteID/ReligionID intentionally null on all complainants -> we do NOT use them (Patternizr rule)",
+   "cluster_B": "C13-C16 — chain-snatching duo on a black Pulsar (KA-01-HJ-40xx fragment) across 3 stations -> vehicle/MO linkage",
+   "cluster_C": "C17-C21 — UPI fraud series, same script 'KYC will expire today' -> script/MO linkage"
+  }
+ },
+ "cases": [
+  {
+   "_scenario": "linkage",
+   "CaseMasterID": 1,
+   "CrimeNo": "100290006202600012",
+   "CaseNo": "202600012",
+   "CrimeRegisteredDate": "2026-01-14",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "House Break-in",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9255,
+   "long": 77.5934,
+   "BriefFacts": "Owners were travelling; accused entered via sliding bathroom window, cut and stole copper wiring and pipes. Blue-handled crowbar tool-marks on window frame.",
+   "complainant": {
+    "ComplainantName": "Suresh Kumar",
+    "AgeYear": 48,
+    "OccupationName": "Business",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Anand Gowda",
+     "alias": "Kencha",
+     "AgeYear": 29,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "linkage",
+   "CaseMasterID": 2,
+   "CrimeNo": "100290006202600031",
+   "CaseNo": "202600031",
+   "CrimeRegisteredDate": "2026-02-20",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "House Break-in",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9261,
+   "long": 77.5902,
+   "BriefFacts": "Locked house; entry through rear sliding window. Copper pipes and wiring missing. Same blue crowbar pry-mark pattern noted by IO.",
+   "complainant": {
+    "ComplainantName": "Lakshmi Bai",
+    "AgeYear": 55,
+    "OccupationName": "Retired",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Anand Gowda",
+     "alias": "Kencha",
+     "AgeYear": 29,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "linkage",
+   "CaseMasterID": 3,
+   "CrimeNo": "100290011202600007",
+   "CaseNo": "202600007",
+   "CrimeRegisteredDate": "2026-03-05",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "House Break-in",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9201,
+   "long": 77.6201,
+   "BriefFacts": "Ground-floor flat, sliding window jemmied open with crowbar, copper geyser pipes stolen. ಕೆಂಚ ಎಂಬ ವ್ಯಕ್ತಿಯ ಬಗ್ಗೆ ನೆರೆಯವರ ಶಂಕೆ (neighbours suspect a man called Kencha).",
+   "complainant": {
+    "ComplainantName": "Manjunath R",
+    "AgeYear": 40,
+    "OccupationName": "Teacher",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Anand Gowda",
+     "alias": "Kencha",
+     "AgeYear": 30,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "linkage",
+   "CaseMasterID": 4,
+   "CrimeNo": "100290011202600019",
+   "CaseNo": "202600019",
+   "CrimeRegisteredDate": "2026-04-11",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "House Break-in",
+   "CaseStatus": "Chargesheeted",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9188,
+   "long": 77.6175,
+   "BriefFacts": "Window sliding-track removed, copper wiring pulled out. Crowbar with blue handle recovered near scene. Accused absconding.",
+   "complainant": {
+    "ComplainantName": "Fatima Begum",
+    "AgeYear": 37,
+    "OccupationName": "Tailor",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Ramesh",
+     "alias": "Ramu",
+     "AgeYear": 26,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "migrant_codemixed",
+   "CaseMasterID": 5,
+   "CrimeNo": "100290006202600045",
+   "CaseNo": "202600045",
+   "CrimeRegisteredDate": "2026-04-28",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Theft",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.9277,
+   "long": 77.5946,
+   "BriefFacts": "Complainant migrant labourer; mobile phone and cash stolen from construction site shed. Accused threatened complainant: 'paisa nahi diya toh dekh lunga' endu Hindi bhashe-yalli bedirike haakididdane (threatened in Hindi). Ghatane raatri 11 gane sumarige nadedide.",
+   "complainant": {
+    "ComplainantName": "Ramprasad Yadav",
+    "AgeYear": 33,
+    "OccupationName": "Construction Labourer",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Imran Shaikh",
+     "alias": null,
+     "AgeYear": 31,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "cyber",
+   "CaseMasterID": 6,
+   "CrimeNo": "100290006202600050",
+   "CaseNo": "202600050",
+   "CrimeRegisteredDate": "2026-05-02",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9249,
+   "long": 77.5921,
+   "BriefFacts": "Victim received fake KYC-update call, shared OTP, lost Rs 84,000 via three UPI transfers to unknown VPAs.",
+   "complainant": {
+    "ComplainantName": "Geetha S",
+    "AgeYear": 52,
+    "OccupationName": "Govt Employee",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": null,
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "theft",
+   "CaseMasterID": 7,
+   "CrimeNo": "100290011202600022",
+   "CaseNo": "202600022",
+   "CrimeRegisteredDate": "2026-05-09",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Chain Snatching",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "304",
+   "lat": 12.921,
+   "long": 77.6188,
+   "BriefFacts": "Two men on a black motorcycle snatched gold chain from woman walking near park, fled towards ring road.",
+   "complainant": {
+    "ComplainantName": "Anitha Rao",
+    "AgeYear": 44,
+    "OccupationName": "Homemaker",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "cheating",
+   "CaseMasterID": 8,
+   "CrimeNo": "100290006202600058",
+   "CaseNo": "202600058",
+   "CrimeRegisteredDate": "2026-05-16",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Cheating",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9263,
+   "long": 77.5899,
+   "BriefFacts": "Accused collected advance of Rs 2.5 lakh promising flat booking, office found closed, phone switched off.",
+   "complainant": {
+    "ComplainantName": "Vikram Shetty",
+    "AgeYear": 36,
+    "OccupationName": "IT Professional",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Prakash Jain",
+     "alias": null,
+     "AgeYear": 45,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "mv_theft",
+   "CaseMasterID": 9,
+   "CrimeNo": "100290011202600026",
+   "CaseNo": "202600026",
+   "CrimeRegisteredDate": "2026-05-23",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Motor Vehicle Theft",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.9195,
+   "long": 77.615,
+   "BriefFacts": "White Activa scooter stolen from apartment parking overnight; CCTV shows a man wheeling it out around 3 AM.",
+   "complainant": {
+    "ComplainantName": "Naveen Kumar",
+    "AgeYear": 28,
+    "OccupationName": "Delivery Rider",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "hurt",
+   "CaseMasterID": 10,
+   "CrimeNo": "100290006202600061",
+   "CaseNo": "202600061",
+   "CrimeRegisteredDate": "2026-06-01",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Body",
+   "CrimeMinorHead": "Voluntarily Causing Hurt",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "115",
+   "lat": 12.9258,
+   "long": 77.5912,
+   "BriefFacts": "Quarrel over parking escalated; accused assaulted neighbour with cricket bat causing hand injury.",
+   "complainant": {
+    "ComplainantName": "Joseph D'Souza",
+    "AgeYear": 50,
+    "OccupationName": "Accountant",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Mahesh Patil",
+     "alias": null,
+     "AgeYear": 42,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "cyber",
+   "CaseMasterID": 11,
+   "CrimeNo": "100290011202600029",
+   "CaseNo": "202600029",
+   "CrimeRegisteredDate": "2026-06-08",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "Sextortion",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "308",
+   "lat": 12.9183,
+   "long": 77.6199,
+   "BriefFacts": "Victim befriended on social media via video call, recording used to demand money. Paid Rs 20,000 before reporting.",
+   "complainant": {
+    "ComplainantName": "Rahul Verma",
+    "AgeYear": 24,
+    "OccupationName": "Student",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": null,
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "burglary_diff_mo",
+   "CaseMasterID": 12,
+   "CrimeNo": "100290006202600064",
+   "CaseNo": "202600064",
+   "CrimeRegisteredDate": "2026-06-15",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Burglary",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9244,
+   "long": 77.5938,
+   "BriefFacts": "Shop shutter lock broken with bolt-cutter at night, cash box and mobile phones stolen. Different MO from the window-entry series.",
+   "complainant": {
+    "ComplainantName": "Abdul Razak",
+    "AgeYear": 47,
+    "OccupationName": "Shopkeeper",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 13,
+   "CrimeNo": "100290021202600002",
+   "CaseNo": "202600002",
+   "CrimeRegisteredDate": "2026-03-12",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Chain Snatching",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "304",
+   "lat": 12.9352,
+   "long": 77.6245,
+   "BriefFacts": "Two men on a black Pulsar motorcycle, plate partially read as KA-01-HJ-40**, snatched a 40g gold chain from a woman near Sony World signal and sped towards inner ring road.",
+   "complainant": {
+    "ComplainantName": "Radha Krishnan",
+    "AgeYear": 30,
+    "OccupationName": "Homemaker",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown rider 1",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    },
+    {
+     "AccusedName": "Unknown rider 2",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A2"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 14,
+   "CrimeNo": "100290021202600003",
+   "CaseNo": "202600003",
+   "CrimeRegisteredDate": "2026-03-25",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Chain Snatching",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "304",
+   "lat": 12.934,
+   "long": 77.6212,
+   "BriefFacts": "Black Pulsar bike, pillion rider snatched mangalsutra near BDA complex. Witness noted plate fragment KA-01-HJ-40. Same duo suspected as earlier Sony World case.",
+   "complainant": {
+    "ComplainantName": "Sarala Devi",
+    "AgeYear": 30,
+    "OccupationName": "Teacher",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 15,
+   "CrimeNo": "100290011202600031",
+   "CaseNo": "202600031",
+   "CrimeRegisteredDate": "2026-04-02",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Chain Snatching",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "304",
+   "lat": 12.9198,
+   "long": 77.618,
+   "BriefFacts": "ಕಪ್ಪು ಪಲ್ಸರ್ ಬೈಕ್‌ನಲ್ಲಿ ಬಂದ ಇಬ್ಬರು ಯುವಕರು ಚಿನ್ನದ ಸರ ಕಿತ್ತು ಪರಾರಿ (two youths on a black Pulsar snatched a gold chain and fled). Plate fragment KA-01-HJ noted by tea-stall vendor.",
+   "complainant": {
+    "ComplainantName": "Bhagya Lakshmi",
+    "AgeYear": 30,
+    "OccupationName": "Vendor",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 16,
+   "CrimeNo": "100290014202600002",
+   "CaseNo": "202600002",
+   "CrimeRegisteredDate": "2026-04-15",
+   "PoliceStationID": "0014",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Chain Snatching",
+   "CaseStatus": "Chargesheeted",
+   "Act": "BNS",
+   "Section": "304",
+   "lat": 12.9251,
+   "long": 77.547,
+   "BriefFacts": "Duo on black Pulsar KA-01-HJ-4032 intercepted after chain-snatch attempt near Banashankari temple; one accused Salman Khan s/o Rahim caught by public, pillion escaped.",
+   "complainant": {
+    "ComplainantName": "Temple security",
+    "AgeYear": 30,
+    "OccupationName": "Security",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Salman Khan",
+     "alias": "Salli",
+     "AgeYear": 24,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 17,
+   "CrimeNo": "100290006202600066",
+   "CaseNo": "202600066",
+   "CrimeRegisteredDate": "2026-04-20",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9265,
+   "long": 77.594,
+   "BriefFacts": "Victim got call: 'your bank KYC will expire today, update immediately'. Shared OTP, lost Rs 45,000 in two UPI transfers. Caller spoke Hindi and broken Kannada.",
+   "complainant": {
+    "ComplainantName": "Nagaraj Rao",
+    "AgeYear": 30,
+    "OccupationName": "Retired",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 18,
+   "CrimeNo": "100290011202600032",
+   "CaseNo": "202600032",
+   "CrimeRegisteredDate": "2026-04-27",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9205,
+   "long": 77.6165,
+   "BriefFacts": "Same modus: 'KYC will expire today' call, victim installed screen-share app, Rs 1,20,000 siphoned via UPI in four transactions to VPA ending @okaxis.",
+   "complainant": {
+    "ComplainantName": "Sunitha M",
+    "AgeYear": 30,
+    "OccupationName": "IT Professional",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 19,
+   "CrimeNo": "100290021202600004",
+   "CaseNo": "202600004",
+   "CrimeRegisteredDate": "2026-05-03",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9349,
+   "long": 77.623,
+   "BriefFacts": "Caller claiming bank officer: 'KYC will expire today'. Victim shared OTP; Rs 78,500 lost. Number traced to Jharkhand circle. ಮೋಸದ ಕರೆ ಎಂದು ತಡವಾಗಿ ಗೊತ್ತಾಯಿತು.",
+   "complainant": {
+    "ComplainantName": "Peter D'Costa",
+    "AgeYear": 30,
+    "OccupationName": "Sales Manager",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 20,
+   "CrimeNo": "100290014202600003",
+   "CaseNo": "202600003",
+   "CrimeRegisteredDate": "2026-05-11",
+   "PoliceStationID": "0014",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.926,
+   "long": 77.5455,
+   "BriefFacts": "'KYC expire aagutte today' — caller mixed Kannada-Hindi. Elderly victim transferred Rs 32,000 believing bank warning. Same script as Jayanagar and Madiwala cases.",
+   "complainant": {
+    "ComplainantName": "Kamalamma",
+    "AgeYear": 30,
+    "OccupationName": "Retired",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 21,
+   "CrimeNo": "100290006202600067",
+   "CaseNo": "202600067",
+   "CrimeRegisteredDate": "2026-05-18",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "UPI Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.927,
+   "long": 77.5952,
+   "BriefFacts": "Fifth 'KYC will expire today' case this quarter. Victim's son interrupted the call; only Rs 5,000 lost. Recorded call submitted as evidence.",
+   "complainant": {
+    "ComplainantName": "Harish Gupta",
+    "AgeYear": 30,
+    "OccupationName": "Shop Owner",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 22,
+   "CrimeNo": "100290011202600033",
+   "CaseNo": "202600033",
+   "CrimeRegisteredDate": "2026-02-08",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Body",
+   "CrimeMinorHead": "Extortion",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "308",
+   "lat": 12.919,
+   "long": 77.6172,
+   "BriefFacts": "Shopkeeper reports weekly 'protection money' demand of Rs 2,000 by rowdy known as Bhadra with two associates. Threatened with machete when refused.",
+   "complainant": {
+    "ComplainantName": "Ibrahim Sait",
+    "AgeYear": 30,
+    "OccupationName": "Shopkeeper",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Bhadrappa",
+     "alias": "Bhadra",
+     "AgeYear": 34,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 23,
+   "CrimeNo": "100290011202600034",
+   "CaseNo": "202600034",
+   "CrimeRegisteredDate": "2026-03-19",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Body",
+   "CrimeMinorHead": "Voluntarily Causing Hurt",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "115",
+   "lat": 12.9187,
+   "long": 77.6169,
+   "BriefFacts": "Bar waiter assaulted by Bhadra gang for refusing free liquor; stitches on forehead. ಬಡ್ರ ಗ್ಯಾಂಗ್ ಎಂದು ಸ್ಥಳೀಯರು ಹೇಳುತ್ತಾರೆ.",
+   "complainant": {
+    "ComplainantName": "Manju D",
+    "AgeYear": 30,
+    "OccupationName": "Waiter",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Bhadrappa",
+     "alias": "Bhadra",
+     "AgeYear": 34,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 24,
+   "CrimeNo": "100290006202600068",
+   "CaseNo": "202600068",
+   "CrimeRegisteredDate": "2026-05-30",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Body",
+   "CrimeMinorHead": "Extortion",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "308",
+   "lat": 12.925,
+   "long": 77.593,
+   "BriefFacts": "Real-estate agent reports Bhadra demanded Rs 50,000 to 'allow' a site registration in Jayanagar 5th block; abused and threatened in front of witnesses.",
+   "complainant": {
+    "ComplainantName": "Venkatesh N",
+    "AgeYear": 30,
+    "OccupationName": "Real Estate Agent",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Bhadrappa",
+     "alias": "Bhadra",
+     "AgeYear": 35,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 25,
+   "CrimeNo": "100290014202600004",
+   "CaseNo": "202600004",
+   "CrimeRegisteredDate": "2026-01-22",
+   "PoliceStationID": "0014",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Motor Vehicle Theft",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.9245,
+   "long": 77.5462,
+   "BriefFacts": "Red Honda Shine KA-05-MJ-7721 stolen from outside Banashankari metro station between 9am-6pm. No CCTV coverage of exact spot.",
+   "complainant": {
+    "ComplainantName": "Girish B",
+    "AgeYear": 30,
+    "OccupationName": "Clerk",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 26,
+   "CrimeNo": "100290021202600005",
+   "CaseNo": "202600005",
+   "CrimeRegisteredDate": "2026-02-14",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Theft",
+   "CaseStatus": "Chargesheeted",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.936,
+   "long": 77.625,
+   "BriefFacts": "Laptop and headphones stolen from co-working space locker; insider access suspected. Accused housekeeping staff confessed during questioning.",
+   "complainant": {
+    "ComplainantName": "Ananya S",
+    "AgeYear": 30,
+    "OccupationName": "Designer",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Raju P",
+     "alias": null,
+     "AgeYear": 28,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 27,
+   "CrimeNo": "100290006202600069",
+   "CaseNo": "202600069",
+   "CrimeRegisteredDate": "2026-03-08",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Women",
+   "CrimeMinorHead": "Stalking",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "78",
+   "lat": 12.9268,
+   "long": 77.5947,
+   "BriefFacts": "Complainant reports repeated following and unwanted messages from a former colleague over three weeks despite warnings.",
+   "complainant": {
+    "ComplainantName": "Protected",
+    "AgeYear": 30,
+    "OccupationName": "Private",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Suresh K",
+     "alias": null,
+     "AgeYear": 31,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 28,
+   "CrimeNo": "100290011202600035",
+   "CaseNo": "202600035",
+   "CrimeRegisteredDate": "2026-03-30",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "House Break-in",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "305",
+   "lat": 12.9215,
+   "long": 77.619,
+   "BriefFacts": "Daytime break-in via duplicate key; cash and silver articles missing. No tool marks — differs from crowbar series. Maid's relative under verification.",
+   "complainant": {
+    "ComplainantName": "Shantha Kumari",
+    "AgeYear": 30,
+    "OccupationName": "Homemaker",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 29,
+   "CrimeNo": "100290014202600005",
+   "CaseNo": "202600005",
+   "CrimeRegisteredDate": "2026-04-09",
+   "PoliceStationID": "0014",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "Job Fraud",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9255,
+   "long": 77.5468,
+   "BriefFacts": "Fake 'work from home' telegram group collected Rs 15,000 registration fee from victim promising data-entry job; group deleted next day.",
+   "complainant": {
+    "ComplainantName": "Pooja H",
+    "AgeYear": 30,
+    "OccupationName": "Student",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 30,
+   "CrimeNo": "100290021202600006",
+   "CaseNo": "202600006",
+   "CrimeRegisteredDate": "2026-04-25",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Robbery",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "309",
+   "lat": 12.9345,
+   "long": 77.6218,
+   "BriefFacts": "Late-night robbery of delivery executive; two men blocked scooter near HSR layout border, took phone and Rs 3,500 cash at knife-point.",
+   "complainant": {
+    "ComplainantName": "Ravi Teja",
+    "AgeYear": 30,
+    "OccupationName": "Delivery Executive",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 31,
+   "CrimeNo": "100290006202600070",
+   "CaseNo": "202600070",
+   "CrimeRegisteredDate": "2026-05-06",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Cheating",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "318",
+   "lat": 12.9262,
+   "long": 77.5938,
+   "BriefFacts": "Second-hand car sold with tampered odometer and pending hypothecation; buyer discovered loan dues of Rs 2.1 lakh after transfer.",
+   "complainant": {
+    "ComplainantName": "Mohammed Anwar",
+    "AgeYear": 30,
+    "OccupationName": "Driver",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Prasad V",
+     "alias": null,
+     "AgeYear": 41,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 32,
+   "CrimeNo": "100290011202600036",
+   "CaseNo": "202600036",
+   "CrimeRegisteredDate": "2026-05-21",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Public Order",
+   "CrimeMinorHead": "Rioting",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "191",
+   "lat": 12.92,
+   "long": 77.6175,
+   "BriefFacts": "Clash between two groups after cricket bet dispute; minor injuries, three two-wheelers damaged. Both groups booked.",
+   "complainant": {
+    "ComplainantName": "SHO Suo-Moto",
+    "AgeYear": 30,
+    "OccupationName": "Police",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 33,
+   "CrimeNo": "100290014202600006",
+   "CaseNo": "202600006",
+   "CrimeRegisteredDate": "2026-06-02",
+   "PoliceStationID": "0014",
+   "CrimeMajorHead": "Crimes Against Women",
+   "CrimeMinorHead": "Dowry Harassment",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "85",
+   "lat": 12.9248,
+   "long": 77.5458,
+   "BriefFacts": "Complainant alleges harassment by in-laws demanding additional dowry of Rs 5 lakh; verbal abuse and threats over six months.",
+   "complainant": {
+    "ComplainantName": "Protected",
+    "AgeYear": 30,
+    "OccupationName": "Private",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Family members",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 34,
+   "CrimeNo": "100290021202600007",
+   "CaseNo": "202600007",
+   "CrimeRegisteredDate": "2026-06-10",
+   "PoliceStationID": "0021",
+   "CrimeMajorHead": "Cyber Crime",
+   "CrimeMinorHead": "Social Media Impersonation",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "319",
+   "lat": 12.9355,
+   "long": 77.624,
+   "BriefFacts": "Fake Instagram profile using complainant's photos solicited money from her contacts; two friends transferred Rs 8,000 total.",
+   "complainant": {
+    "ComplainantName": "Divya R",
+    "AgeYear": 30,
+    "OccupationName": "Student",
+    "GenderID": "F",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 35,
+   "CrimeNo": "100290006202600071",
+   "CaseNo": "202600071",
+   "CrimeRegisteredDate": "2026-06-18",
+   "PoliceStationID": "0006",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Pickpocketing",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.9272,
+   "long": 77.5943,
+   "BriefFacts": "Wallet lifted in crowded Jayanagar 4th block shopping street during evening rush; contained Rs 6,200 and cards. ಜನಜಂಗುಳಿಯಲ್ಲಿ ಪಿಕ್‌ಪಾಕೆಟ್.",
+   "complainant": {
+    "ComplainantName": "Srinivas Murthy",
+    "AgeYear": 30,
+    "OccupationName": "Accountant",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  },
+  {
+   "_scenario": "expansion",
+   "CaseMasterID": 36,
+   "CrimeNo": "100290011202600037",
+   "CaseNo": "202600037",
+   "CrimeRegisteredDate": "2026-06-25",
+   "PoliceStationID": "0011",
+   "CrimeMajorHead": "Crimes Against Property",
+   "CrimeMinorHead": "Theft",
+   "CaseStatus": "Under Investigation",
+   "Act": "BNS",
+   "Section": "303",
+   "lat": 12.9195,
+   "long": 77.6185,
+   "BriefFacts": "Construction-site cement bags and copper cable spools stolen overnight; watchman ne bataya 'raat ko truck aaya tha' (watchman said a truck came at night). Site owner suspects insider.",
+   "complainant": {
+    "ComplainantName": "Chandran Nair",
+    "AgeYear": 30,
+    "OccupationName": "Contractor",
+    "GenderID": "M",
+    "CasteID": null,
+    "ReligionID": null
+   },
+   "accused": [
+    {
+     "AccusedName": "Unknown",
+     "alias": null,
+     "AgeYear": null,
+     "GenderID": "M",
+     "PersonID": "A1"
+    }
+   ]
+  }
+ ]
+}
