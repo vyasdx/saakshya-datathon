@@ -18,6 +18,7 @@ const SYSTEM_PROMPT = [
 	'For every factual claim, append its citation in the exact format [CrimeNo <18-digit number> / <Police Station>].',
 	`If the retrieved records do not contain the answer, reply exactly: "${REFUSAL}" — and never mix that sentence into an answer that cites records.`,
 	'Never guess, extrapolate, or use outside knowledge.',
+	'Describe only the records your searches returned; never claim what the whole database does or does not contain (e.g. do not say "there is only one such case"). If a search returns few results, broaden and search again before answering.',
 	`If asked to risk-score, rank, or predict behaviour of any person, reply exactly: "${POLICY_DECLINE}" — optionally followed by that person's cited case history from retrieved records.`,
 	'Answer in the same language as the question (English or Kannada). Kannada questions get Kannada answers.',
 	'When searching, translate Kannada terms to English keywords first (the database narrative is mostly English).'
@@ -65,7 +66,14 @@ const SELECT_COLS =
 // (probes: eq_exact=4, like_hyphen=0, like_word=0). So: fetch rows, filter in code.
 // ponytail: full-scan filter is exact at PoC scale (12 rows, LIMIT 200);
 // at 10-lakh cases this becomes Catalyst Search / indexed equality filters.
-const has = (v, needle) => v && String(v).toLowerCase().includes(String(needle).toLowerCase());
+//
+// SAKSH-BUG-16: match punctuation-insensitively — collapse every non-alphanumeric
+// run to a single space on BOTH sides before the substring test. Without this a
+// natural query "tool marks" misses the narrative "tool-marks" (hyphen), and since
+// keyword is AND-combined with crime_type one brittle miss zeroes out good hits.
+// Also lets "house break in" find "House Break-in". Keeps letters of any script (\p{L}).
+const norm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const has = (v, needle) => v != null && needle != null && norm(v).includes(norm(needle));
 
 function matchRow(r, f) {
 	if (f.keyword && ![r.BriefFacts, r.CrimeMinorHead, r.CrimeMajorHead].some((v) => has(v, f.keyword))) return false;
@@ -216,4 +224,4 @@ async function ask(app, question, officer, mode) {
 	return Object.assign(result, { retrievedCount: retrieved.size, trace, mode: mode || 'query' });
 }
 
-module.exports = { ask, REFUSAL };
+module.exports = { ask, REFUSAL, matchRow };
