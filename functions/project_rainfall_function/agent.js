@@ -146,7 +146,8 @@ function verifyGrounding(answer, retrieved) {
 	};
 }
 
-async function ask(app, question, officer, mode) {
+async function ask(app, question, officer, mode, deps) {
+	const chatFn = (deps && deps.chat) || chat; // injectable for tests
 	const retrieved = new Map(); // CrimeNo -> row, across all tool calls
 	const trace = [];
 	const system = mode === 'brief' ? SYSTEM_PROMPT + BRIEF_ADDENDUM : SYSTEM_PROMPT;
@@ -184,7 +185,7 @@ async function ask(app, question, officer, mode) {
 	let message;
 	const ranSearches = new Set(); // SAKSH-ENH-07: don't re-run identical searches
 	for (let turn = 0; turn < 4; turn++) {
-		message = await chat(app, messages, TOOLS);
+		message = await chatFn(app, messages, TOOLS);
 		const calls = extractToolFilters(message);
 		if (!calls.length) break;
 		for (const filters of calls) {
@@ -216,10 +217,31 @@ async function ask(app, question, officer, mode) {
 	}
 
 	// strip any leaked scaffolding from the final text before verification
-	const raw = ((message && message.content) || '')
+	const strip = (s) => (s || '')
 		.replace(/\[TOOL_CALL\][^\n]*/g, '')
 		.replace(/search_firs\s*\(\s*\{[\s\S]*?\}\s*\)/g, '')
 		.trim();
+	let raw = strip(message && message.content);
+
+	// SAKSH-BUG-17: if the model spent all its turns searching and never composed a
+	// final answer, message.content is empty — the UI would render a BLANK answer
+	// (seen on "murder cases in Jayanagar": 4 searches, then nothing). Force one
+	// tool-free finalization turn to answer from what was already retrieved.
+	if (!raw) {
+		messages.push({
+			role: 'user',
+			content: `Stop searching. Using ONLY the records already retrieved, answer my original question now — do NOT call any tools. Cite each claim as [CrimeNo <number> / <Station>]. If those records cannot answer it, reply with exactly: "${REFUSAL}"`
+		});
+		try {
+			const finalMsg = await chatFn(app, messages); // no tools -> must answer in text
+			raw = strip(finalMsg && finalMsg.content);
+		} catch (e) {
+			trace.push({ finalize_error: String((e && e.message) || e) });
+		}
+	}
+	// last-resort: never return a blank answer to the officer
+	if (!raw) raw = REFUSAL;
+
 	const result = verifyGrounding(raw, retrieved);
 	return Object.assign(result, { retrievedCount: retrieved.size, trace, mode: mode || 'query' });
 }
