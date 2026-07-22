@@ -5,7 +5,9 @@ const API_BASE =
 
 const $ = (id) => document.getElementById(id);
 let officerEmail = ''; // set from the verified client auth session (PQ-07 transport)
+let demoMode = false;  // SAKSH-ENH-16: ?demo=1 — open evaluation access, no account
 const officerParam = () => (officerEmail ? `&officer=${encodeURIComponent(officerEmail)}` : '');
+const demoRequested = () => new URLSearchParams(location.search).get('demo') === '1';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // md-lite: escape first, then **bold** only
 const md = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -20,6 +22,11 @@ const ICONS = {
 
 /* ---------- auth gate ---------- */
 async function initAuth() {
+	// SAKSH-ENH-16: frictionless evaluation access. `?demo=1` skips the sign-in gate
+	// and runs as the unauthenticated demo officer — rbac.resolveOfficer already
+	// returns {rank:'Demo', scope:'ALL'} when there is no session and no assertion,
+	// so every demo query still flows through scoping and the audit chain.
+	if (demoRequested()) return showApp(null, true);
 	if (!window.catalyst || !catalyst.auth) return showApp(null);
 	try {
 		const result = await catalyst.auth.isUserAuthenticated();
@@ -97,12 +104,21 @@ function renderBadge(initials, name, detail) {
 	$('signOutBtn').classList.remove('hidden');
 }
 
-async function showApp(clientUser) {
+async function showApp(clientUser, isDemo) {
+	demoMode = !!isDemo;
 	if (loginSync) { clearInterval(loginSync); loginSync = null; }
 	const modal = $('signinModal');
 	modal.classList.remove('open');
 	modal.setAttribute('aria-hidden', 'true');
 	modal.setAttribute('inert', '');
+
+	// SAKSH-ENH-16: demo session — labelled honestly, never dressed up as a sworn officer
+	if (demoMode) {
+		officerEmail = '';
+		renderBadge('DEMO', 'Demo Officer', 'Evaluation access · All stations');
+		$('signOutBtn').title = 'Exit demo';
+		return;
+	}
 
 	// client-side identity first: badge + sign-out always work once signed in
 	if (clientUser) {
@@ -121,7 +137,14 @@ async function showApp(clientUser) {
 }
 
 $('signOutBtn').addEventListener('click', () => {
+	if (demoMode) { location.href = '/'; return; } // leaving demo just drops ?demo=1
 	if (window.catalyst && catalyst.auth) catalyst.auth.signOut(window.location.href);
+});
+
+// "Continue as Demo Officer" on the sign-in card — navigates so the URL stays shareable
+document.addEventListener('DOMContentLoaded', () => {
+	const b = $('demoEnterBtn');
+	if (b) b.addEventListener('click', () => { location.href = '/?demo=1'; });
 });
 
 document.addEventListener('DOMContentLoaded', initAuth);
